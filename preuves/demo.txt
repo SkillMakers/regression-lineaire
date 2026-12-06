@@ -1,0 +1,91 @@
+
+=== Versions
+Python 3.13.18
+scikit-learn 1.9.1 / numpy 2.5.5 / scipy 1.18.1
+
+=== exercice1.py
+moyennes : x̄ = 3   ȳ = 11
+ x   y   x-x̄  y-ȳ  (x-x̄)(y-ȳ)  (x-x̄)²
+ 1   6    -2   -5          10       4
+ 2   9    -1   -2           2       1
+ 3  10     0   -1           0       0
+ 4  13     1    2           2       1
+ 5  17     2    6          12       4
+a = 26 / 10 = 2.6
+b = 11 - 2.6 × 3 = 3.2
+droite : note = 2.6 × heures + 3.2
+résidus (réel - prédit) : [0.2, 0.6, -1.0, -0.6, 0.8]
+R² = 0.966
+prédiction pour 3,5 h : 12.3
+prédiction pour 8 h : 24.0 sur 20
+
+=== trois_facons.py
+formules  a = 2.60   b = 3.20
+polyfit   a = 2.60   b = 3.20
+sklearn   a = 2.60   b = 3.20   R² = 0.966
+coefficient de corrélation r = 0.983, r² = 0.966
+
+=== freinage.py
+50 voitures, de 6 à 40 km/h, distances de 0.6 à 36.6 m
+à 24 km/h : 3 voitures, de 6.1 à 16.5 m
+droite : distance = 0.74 × vitesse -5.4
+R² = 0.65   erreur moyenne absolue = 3.5 m   RMSE = 4.6 m
+à 30 km/h : 17.0 m   à 0 km/h : -5.4 m
+physique : distance = 0.235 × vitesse + 0.0106 × vitesse²
+temps de réaction trouvé : 0.84 s
+R² = 0.67   erreur moyenne absolue = 3.4 m   à 0 km/h : 0 m
+validation croisée, erreur moyenne absolue : droite 3.6 m, physique 3.5 m
+à 50 km/h (hors des données) : droite 31.9 m, physique 38.3 m
+
+=== appartements.py
+200 appartements (données générées), 160 pour l'entraînement, 40 pour le test
+constante :    40497 €   (vraie : 40000)
+surface (m²)                 3049 €   (vrai : 3000)
+étage                        1488 €   (vrai : 2000)
+distance au centre (km)     -8250 €   (vrai : -8000)
+R² sur le test : 0.98   erreur moyenne absolue : 12496 €
+50 m², 3e étage, à 2 km du centre : 180894 €
+
+=== anscombe.py
+jeu  moyenne x  moyenne y   droite            R²
+  1        9.0       7.50   y = 3.00 + 0.500 x   0.67
+  2        9.0       7.50   y = 3.00 + 0.500 x   0.67
+  3        9.0       7.50   y = 3.00 + 0.500 x   0.67
+  4        9.0       7.50   y = 3.00 + 0.500 x   0.67
+jeu 1, résidus : [0.0, -0.1, -1.9, 1.3, -0.2, 0.0, 1.2, -0.7, 1.8, -1.7, 0.2]
+jeu 2, polynôme de degré 2 : R² = 1.0000
+jeu 3, sans le point (13, 12.74) : y = 4.01 + 0.345 x   R² = 1.0000
+jeu 4 : 10 points à x = 8, un seul à x = 19
+
+=== tests
+test_jeu2_parabole_et_jeu3_aberrant (test_regression.AnscombeTest.test_jeu2_parabole_et_jeu3_aberrant)
+Jeu 2 : une parabole (R² 1,0000). Jeu 3 : sans un point, droite parfaite de pente 0,345. ... ok
+test_jeu4_un_seul_point_fait_la_pente (test_regression.AnscombeTest.test_jeu4_un_seul_point_fait_la_pente)
+Jeu 4 : dix points à x = 8 ; sans le onzième, la pente n'existe pas. ... ok
+test_quatre_jeux_memes_chiffres (test_regression.AnscombeTest.test_quatre_jeux_memes_chiffres)
+Les quatre jeux : moyennes 9 et 7,50, droite y = 3,00 + 0,500 x, R² 0,67. ... ok
+test_coefficients_retrouves (test_regression.AppartementsTest.test_coefficients_retrouves)
+La régression multiple retrouve ~3 049, ~1 488 et ~-8 250 € ; R² 0,98 sur le test. ... ok
+test_droite_a_la_main (test_regression.Exercice1Test.test_droite_a_la_main)
+Révisions et notes : a = 2,6 et b = 3,2. ... ok
+test_r2_et_predictions (test_regression.Exercice1Test.test_r2_et_predictions)
+R² = 0,966 ; 12,3 pour 3,5 h ; 24 sur 20 pour 8 h. ... ok
+test_residus_de_somme_nulle (test_regression.Exercice1Test.test_residus_de_somme_nulle)
+Les résidus de la droite des moindres carrés ont une somme nulle. ... ok
+test_donnees (test_regression.FreinageTest.test_donnees)
+50 voitures, de 6 à 40 km/h et de 0,6 à 36,6 m ; à 24 km/h, de 6,1 à 16,5 m. ... ok
+test_droite (test_regression.FreinageTest.test_droite)
+0,74 m par km/h, -5,4 m à l'arrêt, R² 0,65, erreur moyenne 3,5 m, 17 m à 30 km/h. ... ok
+test_physique_et_extrapolation (test_regression.FreinageTest.test_physique_et_extrapolation)
+Réaction + freinage : 0,84 s de réaction, R² 0,67, erreur 3,4 m ; à 50 km/h, 31,9 m contre 38,3 m. ... ok
+test_validation_croisee (test_regression.FreinageTest.test_validation_croisee)
+En validation croisée, la droite se trompe de 3,6 m en moyenne, le modèle physique de 3,5 m. ... ok
+test_r_au_carre_egal_r2 (test_regression.TroisFaconsTest.test_r_au_carre_egal_r2)
+En régression simple, le carré du coefficient de corrélation est le R². ... ok
+test_trois_facons_meme_droite (test_regression.TroisFaconsTest.test_trois_facons_meme_droite)
+Formules, polyfit et scikit-learn donnent la même droite que le calcul à la main. ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.275s
+
+OK
